@@ -49,6 +49,7 @@ on:
       - '.ai/**'
       - '**/*.md'
   pull_request:
+    branches: [develop, <BRANCH_PROD>]
     paths-ignore: *docs
 
 # Push novo no mesmo PR cancela a execução anterior. Na branch de produção nada
@@ -62,8 +63,11 @@ permissions:
 
 jobs:
   # Repetir este job por módulo (backend, frontend, cada microservice).
+  # CI_RUNNER (Settings > Variables) = self-hosted usa o runner próprio e não gasta
+  # minutos do GitHub; vazia, volta para o runner hospedado. Deploy fica no hospedado.
   <MODULO>:
-    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       # <SETUP_RUNTIME>: instalar o runtime com cache de dependências
@@ -81,14 +85,15 @@ jobs:
           path: <COVERAGE_DIR>
           if-no-files-found: ignore
 
-  # Só no PR: na branch de produção o deploy já builda as mesmas imagens. Mesmos
+  # Só em PR para a branch de produção (PRs para a develop não gastam minutos com
+  # imagem): na branch de produção o deploy já builda as mesmas imagens. Mesmos
   # build-args e escopos de cache do deploy.yml, só com leitura, para reaproveitar
   # as camadas e antecipar falha de Dockerfile antes do merge.
   docker-build:
     name: Docker build (${{ matrix.service }})
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.base_ref == '<BRANCH_PROD>'
     needs: [<MODULO>]   # listar todos os jobs de módulo
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     strategy:
       matrix:
         include:

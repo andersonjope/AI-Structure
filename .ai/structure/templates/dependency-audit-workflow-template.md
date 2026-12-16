@@ -42,6 +42,7 @@ on:
       - '<ARQUIVOS_DE_DEPENDENCIA>'
       - '.github/workflows/dependency-audit.yml'
   pull_request:
+    branches: [develop, main]
     paths: *deps
   schedule:
     - cron: '<CRON>'
@@ -52,7 +53,7 @@ permissions:
 
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       # <SETUP_RUNTIME>

@@ -1,7 +1,9 @@
 name: Validate .ai structure
 
+# Push só na main e na develop; branches de feature são cobertas pelo pull_request.
 on:
   push:
+    branches: [main, develop]
     paths:
       - ".ai/**"
       - ".claude/skills/**"
@@ -14,6 +16,7 @@ on:
       - "scripts/validate-ai-structure.sh"
       - ".github/workflows/validate-ai-structure.yml"
   pull_request:
+    branches: [develop, main]
     paths:
       - ".ai/**"
       - ".claude/skills/**"
@@ -27,8 +30,10 @@ on:
       - ".github/workflows/validate-ai-structure.yml"
 
 jobs:
+  # CI_RUNNER (Settings > Variables) = self-hosted usa o runner próprio e não gasta
+  # minutos do GitHub; vazia, volta para o runner hospedado.
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - name: Run .ai structure validator

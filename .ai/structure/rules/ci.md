@@ -52,6 +52,12 @@ concurrency:
 - Em PR, um push novo cancela a execução anterior (economia de runner).
 - Na branch de produção **nada é cancelado**: cada commit precisa concluir o CI para poder ser publicado pelo deploy.
 
+## Runner configurável (CI_RUNNER)
+
+- Os jobs de CI, auditoria de dependências e validação `.ai` usam `runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}`: definir a variável de repositório `CI_RUNNER` (Settings > Secrets and variables > Actions > Variables) como `self-hosted` move os jobs para o runner próprio e não gasta minutos do GitHub; vazia, volta ao runner hospedado, sem editar o YAML.
+- O deploy **continua no runner hospedado**.
+- Jobs de módulo têm `timeout-minutes: 20`; o build de imagem Docker só roda em PR para a branch de produção; PRs e push de validação só disparam para `develop` e `main`.
+
 ---
 
 ## Estrutura de jobs

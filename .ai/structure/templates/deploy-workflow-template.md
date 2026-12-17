@@ -38,6 +38,8 @@ runbook da VPS estão em `.ai/structure/templates/deploy-scripts-template.md`.
 ## Workflow
 
 ```yaml
+# Runner: a variável de repositório CI_RUNNER define o label (ex.: self-hosted).
+# Sem ela, usa o runner hospedado do GitHub (ubuntu-latest).
 name: Deploy
 
 # Builda as imagens Docker no runner e publica no registry. O deploy no servidor
@@ -73,7 +75,7 @@ jobs:
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       packages: write
@@ -123,7 +125,7 @@ jobs:
   deploy:
     name: Deploy no servidor
     needs: build-and-push
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     environment: production
     permissions:
       contents: read

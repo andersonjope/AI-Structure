@@ -1,3 +1,5 @@
+# Runner: a variável de repositório CI_RUNNER define o label (ex.: self-hosted).
+# Sem ela, usa o runner hospedado do GitHub (ubuntu-latest).
 name: Validate .ai structure
 
 # Push só na main e na develop; branches de feature são cobertas pelo pull_request.

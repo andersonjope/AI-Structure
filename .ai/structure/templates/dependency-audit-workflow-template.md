@@ -30,6 +30,8 @@ principal, que só dispara com mudança de código.
 ## Workflow
 
 ```yaml
+# Runner: a variável de repositório CI_RUNNER define o label (ex.: self-hosted).
+# Sem ela, usa o runner hospedado do GitHub (ubuntu-latest).
 name: Auditoria de dependências
 
 # Alertas novos surgem sem mudança no código, então além de mudanças nas

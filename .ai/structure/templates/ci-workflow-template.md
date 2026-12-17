@@ -36,6 +36,8 @@ estão em `.ai/structure/rules/ci.md`. O deploy encadeado a este workflow está 
 ## Workflow
 
 ```yaml
+# Runner: a variável de repositório CI_RUNNER define o label (ex.: self-hosted).
+# Sem ela, usa o runner hospedado do GitHub (ubuntu-latest).
 name: <CI_WORKFLOW_NAME>
 
 # Push só em develop e main: nas demais branches, o pull_request já cobre, e push +
@@ -64,7 +66,7 @@ permissions:
 jobs:
   # Repetir este job por módulo (backend, frontend, cada microservice).
   # CI_RUNNER (Settings > Variables) = self-hosted usa o runner próprio e não gasta
-  # minutos do GitHub; vazia, volta para o runner hospedado. Deploy fica no hospedado.
+  # minutos do GitHub; vazia, volta para o runner hospedado.
   <MODULO>:
     timeout-minutes: 20
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}

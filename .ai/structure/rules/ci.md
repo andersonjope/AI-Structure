@@ -9,6 +9,7 @@ Modelos reutilizáveis, prontos para copiar e adaptar por projeto:
 
 - `.ai/structure/templates/ci-workflow-template.md`
 - `.ai/structure/templates/dependency-audit-workflow-template.md`
+- `.ai/structure/templates/gemini-review-workflow-template.md` (revisão automática de PR, opcional)
 
 Ao adotar o pipeline em um projeto real, versionar o resultado em
 `.github/workflows/ci.yml` e `.github/workflows/dependency-audit.yml`.
@@ -105,6 +106,15 @@ Ver `.ai/structure/rules/docker.md`.
 Ver `.ai/structure/rules/security.md`.
 
 ---
+
+## Revisão automática de PR (Gemini)
+
+Opcional. O modelo `gemini-review-workflow-template.md` adiciona um revisor que só comenta o PR; as regras dele ficam em `GEMINI.md`.
+
+- Somente leitura: sem `contents: write`, sem shell, sem comandos de implementação ou aprovação. Implementar continua no fluxo de branch e PR.
+- Não substitui a revisão humana, o `code-reviewer` nem a Definition of Done.
+- Não revisa PR de fork, para não expor secrets.
+- Usa `CI_RUNNER` como os demais workflows; o runner precisa de Docker.
 
 ## Proibições
 

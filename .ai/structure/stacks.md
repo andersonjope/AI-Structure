@@ -37,8 +37,8 @@ Termos do produto de exemplo (`AgendaHub` e os nomes de serviço de exemplo) tam
   `api-contracts`, `git-workflow`, `documentation`, `standard-fields`, `ci`, `docker`.
 - Templates: `adr`, `aggregate`, `value-object`, `domain-event`, `usecase`, `rest-api`, `event-contract`,
   `test-plan`, `pull-request`, `story`, `implementation-report`, `audit-report`, `data-migration`,
-  `ci-workflow`, `dependency-audit-workflow`.
-- Entradas de IA: `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`.
+  `ci-workflow`, `dependency-audit-workflow`, `gemini-review-workflow`.
+- Entradas de IA: `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md`.
 - Validação: `scripts/validate-ai-structure.sh` e seu workflow.
 
 Pontos que citam várias stacks como opção (ex.: `ci.md`, `ci-workflow-template.md`,

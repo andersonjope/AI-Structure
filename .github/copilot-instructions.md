@@ -9,6 +9,7 @@ Use the same governance used by Claude Code or Codex or GitHub Copilot:
 - Claude entrypoint: `CLAUDE.md`
 - Codex and agent entrypoint: `AGENTS.md`
 - GitHub Copilot entrypoint: `.github/copilot-instructions.md`
+- Gemini entrypoint (PR review): `GEMINI.md`
 - Shared rules: `.ai/structure/rules/`
 - Shared roles: `.ai/structure/agents/`
 - Shared templates: `.ai/structure/templates/`

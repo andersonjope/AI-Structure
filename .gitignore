@@ -23,3 +23,7 @@ coverage/
 # Configuração local de ferramentas de IA e overrides de compose
 .claude/settings.local.json
 infra/docker-compose.override.yml
+
+# Gemini CLI (revisão de PR): configuração local e credenciais do GitHub App
+.gemini/
+gha-creds-*.json

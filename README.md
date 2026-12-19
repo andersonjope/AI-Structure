@@ -84,13 +84,14 @@ duas divergirem.
 
 ## Ferramentas suportadas
 
-As três ferramentas seguem as mesmas regras, agentes, templates e contexto em `.ai/`; cada uma tem só o seu ponto de entrada.
+As ferramentas seguem as mesmas regras, agentes, templates e contexto em `.ai/`; cada uma tem só o seu ponto de entrada.
 
 | Ferramenta | Ponto de entrada | Instruções extras | Skills | Configuração |
 |---|---|---|---|---|
 | **Claude Code** | `CLAUDE.md` | — | `.claude/skills/` (fonte), chamadas por `/nome` | `.claude/settings.json` (permissões) e `.claude/README.md` |
 | **OpenAI Codex** | `AGENTS.md` | — | `.agents/skills/`, chamadas por `/skills` ou `$nome` | `.codex/README.md` |
 | **GitHub Copilot** | `.github/copilot-instructions.md` | `.github/instructions/*.instructions.md` (por caminho) | `.agents/skills/` (também lê `.claude/skills/`), chamadas por `/skills` | `.github/` |
+| **Gemini** (só revisão de PR) | `GEMINI.md` | — | — | `.ai/structure/templates/gemini-review-workflow-template.md` |
 
 Como começar em cada uma:
 
@@ -128,12 +129,14 @@ flowchart TD
     CLAUDE["CLAUDE.md"]
     AGENTS["AGENTS.md"]
     COPILOT[".github/copilot-instructions.md"]
+    GEMINI["GEMINI.md"]
 
     AI[".ai/ — fonte única de verdade"]
 
     CLAUDE --> AI
     AGENTS --> AI
     COPILOT --> AI
+    GEMINI --> AI
 
     subgraph ai [".ai/"]
         CONTEXT["context<br/>negócio e ADRs"]
@@ -184,6 +187,7 @@ Modelos para copiar e adaptar (ou gerar com a skill `pipeline-ci-deploy`), com a
 | CI com gate de cobertura | `.ai/structure/templates/ci-workflow-template.md` |
 | Auditoria de dependências | `.ai/structure/templates/dependency-audit-workflow-template.md` |
 | Workflow de deploy | `.ai/structure/templates/deploy-workflow-template.md` |
+| Revisão automática de PR pelo Gemini (só leitura) | `.ai/structure/templates/gemini-review-workflow-template.md` |
 | Scripts de deploy e runbook | `.ai/structure/templates/deploy-scripts-template.md` |
 
 O deploy builda no runner, publica `latest` e `<sha>`, verifica a saúde na VPS e volta para a versão anterior se falhar.

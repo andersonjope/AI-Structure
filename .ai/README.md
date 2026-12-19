@@ -58,7 +58,7 @@ Ao usar esta estrutura como base para outro projeto:
 2. Remover ou substituir regras de stack que não se aplicam.
 3. Revisar `.ai/structure/templates/` para os contratos e tecnologias do novo projeto.
 4. Criar ADRs reais para decisões arquiteturais já tomadas, usando `.ai/structure/templates/adr-template.md`.
-5. Garantir que `AGENTS.md`, `CLAUDE.md` e instruções do Copilot apontem para `.ai/`.
+5. Garantir que `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` e instruções do Copilot apontem para `.ai/`.
 
 ## Regras de manutenção
 
@@ -66,4 +66,4 @@ Ao usar esta estrutura como base para outro projeto:
 - Sempre atualizar `.ai/structure/rules/` quando um padrão técnico virar obrigatório.
 - Sempre criar ADR quando uma decisão arquitetural relevante for tomada ou substituída.
 - Não duplicar regras longas em arquivos de entrada de ferramentas; manter a regra central em `.ai/structure/rules/` e apenas referenciar.
-- Após alterar qualquer arquivo em `.ai/` ou nos entry points (`CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.github/instructions/`), rodar `scripts/validate-ai-structure.sh` antes de abrir PR. O CI roda o mesmo script automaticamente via `.github/workflows/validate-ai-structure.yml`.
+- Após alterar qualquer arquivo em `.ai/` ou nos entry points (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.github/instructions/`), rodar `scripts/validate-ai-structure.sh` antes de abrir PR. O CI roda o mesmo script automaticamente via `.github/workflows/validate-ai-structure.yml`.

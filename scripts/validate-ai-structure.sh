@@ -11,6 +11,7 @@
 #      `name` igual ao diretorio e `description` preenchida.
 #   6. .agents/skills (lida por Codex e Copilot) precisa ser copia fiel de .claude/skills
 #      (gerada por scripts/sync-skills.sh).
+#   7. Entry points (CLAUDE.md, AGENTS.md, GEMINI.md, copilot) existem e apontam para .ai/.
 #   5. Perfil do projeto (.ai/project.md): `status` precisa ser um valor valido; com
 #      `status: inicializado`, os campos estilo/backend/frontend/banco precisam estar
 #      preenchidos, nenhum marcador `<!-- TEMPLATE:... -->` pode restar e nenhum termo
@@ -71,7 +72,7 @@ to_slug() {
 }
 
 bad_routing=""
-routing_lines="$(grep -rn -- '->' --include='*.md' CLAUDE.md AGENTS.md .github/copilot-instructions.md "$agents_dir/README.md" 2>/dev/null || true)"
+routing_lines="$(grep -rn -- '->' --include='*.md' CLAUDE.md AGENTS.md GEMINI.md .github/copilot-instructions.md "$agents_dir/README.md" 2>/dev/null || true)"
 while IFS= read -r line; do
   [ -z "$line" ] && continue
   file="${line%%:*}"
@@ -237,6 +238,25 @@ if [ -d .claude/skills ]; then
     echo "FALHA: .agents/skills difere de .claude/skills. Rode: bash scripts/sync-skills.sh"
     status=1
   fi
+else
+  echo "OK"
+fi
+
+echo
+echo "== 7. Entry points apontam para .ai/ =="
+bad_entry=""
+for entry in CLAUDE.md AGENTS.md GEMINI.md .github/copilot-instructions.md; do
+  if [ ! -f "$entry" ]; then
+    bad_entry="${bad_entry}${entry}: arquivo inexistente"$'\n'
+  elif ! grep -q '\.ai/' "$entry"; then
+    bad_entry="${bad_entry}${entry}: nao referencia .ai/"$'\n'
+  fi
+done
+
+if [ -n "$bad_entry" ]; then
+  echo "FALHA: entry points invalidos:"
+  echo "$bad_entry" | sed '/^$/d' | sed 's/^/  - /'
+  status=1
 else
   echo "OK"
 fi

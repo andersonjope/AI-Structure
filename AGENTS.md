@@ -4,7 +4,7 @@
 
 Este é um monorepo profissional com microservices Java Spring Boot, MongoDB e aplicativo Ionic Angular.
 
-Este arquivo é o ponto de entrada para Codex. Claude usa `CLAUDE.md` e GitHub Copilot usa `.github/copilot-instructions.md`, mas as regras, agentes, templates e contexto compartilhados ficam em `.ai/`.
+Este arquivo é o ponto de entrada para Codex. Claude usa `CLAUDE.md`, GitHub Copilot usa `.github/copilot-instructions.md` e o Gemini (revisão de PR) usa `GEMINI.md`, mas as regras, agentes, templates e contexto compartilhados ficam em `.ai/`.
 
 ## Antes de alterar arquivos
 

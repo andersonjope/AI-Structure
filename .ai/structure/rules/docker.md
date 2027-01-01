@@ -21,8 +21,8 @@
 
 ### Escolha de imagem base
 
-- Preferir variantes `alpine` sempre que o runtime suportar: `eclipse-temurin:21-jre-alpine`, `nginx:1.27-alpine`, `node:20-alpine`.
-- Nunca usar `latest` — fixar versão explícita (ex.: `mongo:7.0`, `node:20-alpine`).
+- Preferir variantes `alpine` sempre que o runtime suportar: `eclipse-temurin:21-jre-alpine`, `nginx:1.27-alpine`, `node:24.20.0-alpine`.
+- Nunca usar `latest` — fixar versão explícita (ex.: `mongo:7.0`, `node:24.20.0-alpine`).
 - Não usar JDK na imagem de runtime — usar apenas JRE (`eclipse-temurin:21-jre-alpine`).
 - Para casos onde Alpine não é compatível (ex.: dependência de glibc), usar `eclipse-temurin:21-jre-jammy` (Ubuntu slim) como alternativa.
 
@@ -164,7 +164,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 
 ```dockerfile
 # ── Estágio 1: build ──────────────────────────────────────────
-FROM node:20-alpine AS build
+FROM node:24.20.0-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --prefer-offline
